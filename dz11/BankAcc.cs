@@ -49,7 +49,20 @@ class BankAccount : IDisposable
         get { return holder; }
         set { holder = value; }
     }
-
+    public BankTransaction this[int index]
+    {
+        get
+        {
+            int i = 0;
+            foreach (BankTransaction t in transactions)
+            {
+                if (i == index)
+                    return t;
+                i++;
+            }
+            return null;
+        }
+    }
     public void Dispose()
     {
         using (StreamWriter writer = new StreamWriter($"account_{accountNumber}.txt"))

@@ -44,8 +44,12 @@ class Program
         first.Dispose();
         second.Dispose();
         third.Dispose();
-
+        
         factory.CloseAccount(n4);
         factory.CloseAccount(n5);
+        
+        BankTransaction t = first[0];
+        if (t != null)
+            Console.WriteLine($"{t.Date}: {t.Amount}");
     }
 }
