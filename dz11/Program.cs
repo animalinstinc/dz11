@@ -1,55 +1,126 @@
 ﻿using System;
 
+class Building
+{
+    private static int lastNum = 0;
+    private int num;
+    private double height;
+    private int floors;
+    private int flats;
+    private int entrances;
+
+    public Building()
+    {
+        num = NextNum();
+    }
+
+    private static int NextNum()
+    {
+        lastNum = lastNum + 1;
+        return lastNum;
+    }
+
+    public int Num
+    {
+        get { return num; }
+    }
+
+    public double Height
+    {
+        get { return height; }
+        set { height = value; }
+    }
+
+    public int Floors
+    {
+        get { return floors; }
+        set { floors = value; }
+    }
+
+    public int Flats
+    {
+        get { return flats; }
+        set { flats = value; }
+    }
+
+    public int Entrances
+    {
+        get { return entrances; }
+        set { entrances = value; }
+    }
+
+    public double FloorHeight()
+    {
+        if (floors == 0)
+        {
+            return 0;
+        }
+        return height / floors;
+    }
+
+    public int FlatsInEntrance()
+    {
+        if (entrances == 0)
+        {
+            return 0;
+        }
+        return flats / entrances;
+    }
+
+    public int FlatsOnFloor()
+    {
+        if (floors == 0)
+        {
+            return 0;
+        }
+        return flats / floors;
+    }
+
+    public int FlatsOnFloorInEntrance()
+    {
+        if (floors == 0 || entrances == 0)
+        {
+            return 0;
+        }
+        return flats / (floors * entrances);
+    }
+
+    public void Print()
+    {
+        Console.WriteLine("Здание №" + num);
+        Console.WriteLine("Высота: " + height);
+        Console.WriteLine("Этажей: " + floors);
+        Console.WriteLine("Квартир: " + flats);
+        Console.WriteLine("Подъездов: " + entrances);
+        Console.WriteLine("Высота этажа: " + FloorHeight());
+        Console.WriteLine("Квартир в подъезде: " + FlatsInEntrance());
+        Console.WriteLine("Квартир на этаже: " + FlatsOnFloor());
+        Console.WriteLine("Квартир на этаже в подъезде: " + FlatsOnFloorInEntrance());
+        Console.WriteLine();
+    }
+}
+
 class Program
 {
     static void Main()
     {
-        AccountFactory factory = new AccountFactory();
+        Building b1 = new Building();
+        b1.Height = 45;
+        b1.Floors = 15;
+        b1.Flats = 180;
+        b1.Entrances = 3;
 
-        int n1 = factory.CreateAccount(1500m);
-        int n2 = factory.CreateAccount(2345m, AccountType.Current);
-        int n3 = factory.CreateAccount(42132m, AccountType.Savings);
-        int n4 = factory.CreateAccount();
-        int n5 = factory.CreateAccount(AccountType.Savings);
+        Building b2 = new Building();
+        b2.Height = 27.5;
+        b2.Floors = 9;
+        b2.Flats = 72;
+        b2.Entrances = 2;
 
-        BankAccount first = factory.GetAccount(n1);
-        BankAccount second = factory.GetAccount(n2);
-        BankAccount third = factory.GetAccount(n3);
-        BankAccount fourth = factory.GetAccount(n4);
-        BankAccount fifth = factory.GetAccount(n5);
-        
-        first.Holder = "Иванов И.И.";
-        second.Holder = "Петров П.П.";
-        third.Holder = "Сидоров С.С.";
-        fourth.Holder = "Кузнецов К.К.";
-        fifth.Holder = "Смирнов С.С.";
+        b1.Print();
+        b2.Print();
 
-        first.Deposit(1000m);
-        second.Withdraw(324m);
-        third.Deposit(4325m);
-        second.Transfer(first, 324m);
-        first.Transfer(third, 4135m);
-        third.Transfer(second, 1m);
-
-        first.Print();
-        second.Print();
-        third.Print();
-        fourth.Print();
-        fifth.Print();
-
-        first.PrintTransactions();
-        second.PrintTransactions();
-        third.PrintTransactions();
-
-        first.Dispose();
-        second.Dispose();
-        third.Dispose();
-        
-        factory.CloseAccount(n4);
-        factory.CloseAccount(n5);
-        
-        BankTransaction t = first[0];
-        if (t != null)
-            Console.WriteLine($"{t.Date}: {t.Amount}");
+        Console.WriteLine("Номер b1: " + b1.Num);
+        Console.WriteLine("Высота b2: " + b2.Height);
+        Console.WriteLine("Этажей в b1: " + b1.Floors);
     }
 }
