@@ -1,126 +1,155 @@
 ﻿using System;
-
-class Building
+namespace dz11
 {
-    private static int lastNum = 0;
-    private int num;
-    private double height;
-    private int floors;
-    private int flats;
-    private int entrances;
 
-    public Building()
+    class Building
     {
-        num = NextNum();
-    }
+        private static int lastNum = 0;
+        private int num;
+        private double height;
+        private int floors;
+        private int flats;
+        private int entrances;
 
-    private static int NextNum()
-    {
-        lastNum = lastNum + 1;
-        return lastNum;
-    }
-
-    public int Num
-    {
-        get { return num; }
-    }
-
-    public double Height
-    {
-        get { return height; }
-        set { height = value; }
-    }
-
-    public int Floors
-    {
-        get { return floors; }
-        set { floors = value; }
-    }
-
-    public int Flats
-    {
-        get { return flats; }
-        set { flats = value; }
-    }
-
-    public int Entrances
-    {
-        get { return entrances; }
-        set { entrances = value; }
-    }
-
-    public double FloorHeight()
-    {
-        if (floors == 0)
+        public Building()
         {
-            return 0;
+            num = NextNum();
         }
-        return height / floors;
-    }
 
-    public int FlatsInEntrance()
-    {
-        if (entrances == 0)
+        private static int NextNum()
         {
-            return 0;
+            lastNum = lastNum + 1;
+            return lastNum;
         }
-        return flats / entrances;
-    }
 
-    public int FlatsOnFloor()
-    {
-        if (floors == 0)
+        public int Num
         {
-            return 0;
+            get { return num; }
         }
-        return flats / floors;
-    }
 
-    public int FlatsOnFloorInEntrance()
-    {
-        if (floors == 0 || entrances == 0)
+        public double Height
         {
-            return 0;
+            get { return height; }
+            set { height = value; }
         }
-        return flats / (floors * entrances);
+
+        public int Floors
+        {
+            get { return floors; }
+            set { floors = value; }
+        }
+
+        public int Flats
+        {
+            get { return flats; }
+            set { flats = value; }
+        }
+
+        public int Entrances
+        {
+            get { return entrances; }
+            set { entrances = value; }
+        }
+
+        public double FloorHeight()
+        {
+            if (floors == 0)
+            {
+                return 0;
+            }
+            return height / floors;
+        }
+
+        public int FlatsInEntrance()
+        {
+            if (entrances == 0)
+            {
+                return 0;
+            }
+            return flats / entrances;
+        }
+
+        public int FlatsOnFloor()
+        {
+            if (floors == 0)
+            {
+                return 0;
+            }
+            return flats / floors;
+        }
+
+        public int FlatsOnFloorInEntrance()
+        {
+            if (floors == 0 || entrances == 0)
+            {
+                return 0;
+            }
+            return flats / (floors * entrances);
+        }
+
+        public void Print()
+        {
+            Console.WriteLine("Здание №" + num);
+            Console.WriteLine("Высота: " + height);
+            Console.WriteLine("Этажей: " + floors);
+            Console.WriteLine("Квартир: " + flats);
+            Console.WriteLine("Подъездов: " + entrances);
+            Console.WriteLine("Высота этажа: " + FloorHeight());
+            Console.WriteLine("Квартир в подъезде: " + FlatsInEntrance());
+            Console.WriteLine("Квартир на этаже: " + FlatsOnFloor());
+            Console.WriteLine("Квартир на этаже в подъезде: " + FlatsOnFloorInEntrance());
+            Console.WriteLine();
+        }
     }
 
-    public void Print()
+    class Buildings
     {
-        Console.WriteLine("Здание №" + num);
-        Console.WriteLine("Высота: " + height);
-        Console.WriteLine("Этажей: " + floors);
-        Console.WriteLine("Квартир: " + flats);
-        Console.WriteLine("Подъездов: " + entrances);
-        Console.WriteLine("Высота этажа: " + FloorHeight());
-        Console.WriteLine("Квартир в подъезде: " + FlatsInEntrance());
-        Console.WriteLine("Квартир на этаже: " + FlatsOnFloor());
-        Console.WriteLine("Квартир на этаже в подъезде: " + FlatsOnFloorInEntrance());
-        Console.WriteLine();
+        private Building[] arr = new Building[10];
+
+        public Buildings()
+        {
+            for (int i = 0; i < 10; i++)
+            {
+                arr[i] = new Building();
+            }
+        }
+        public Building this[int number]
+        {
+            get
+            {
+                if (number < 1 || number > 10)
+                {
+                    return null;
+                }
+                return arr[number - 1];
+            }
+        }
     }
-}
 
-class Program
-{
-    static void Main()
+    class Program
     {
-        Building b1 = new Building();
-        b1.Height = 45;
-        b1.Floors = 15;
-        b1.Flats = 180;
-        b1.Entrances = 3;
+        static void Main()
+        {
+            Buildings building = new Buildings();
 
-        Building b2 = new Building();
-        b2.Height = 27.5;
-        b2.Floors = 9;
-        b2.Flats = 72;
-        b2.Entrances = 2;
+            building[1].Height = 45;
+            building[1].Floors = 15;
+            building[1].Flats = 180;
+            building[1].Entrances = 3;
 
-        b1.Print();
-        b2.Print();
+            building[2].Height = 27.5;
+            building[2].Floors = 9;
+            building[2].Flats = 72;
+            building[2].Entrances = 2;
 
-        Console.WriteLine("Номер b1: " + b1.Num);
-        Console.WriteLine("Высота b2: " + b2.Height);
-        Console.WriteLine("Этажей в b1: " + b1.Floors);
+            building[1].Print();
+            building[2].Print();
+
+            // Несуществующий номер
+            if (building[11] == null)
+            {
+                Console.WriteLine("Здания с номером 11 нет");
+            }
+        }
     }
 }
