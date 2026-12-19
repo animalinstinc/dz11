@@ -145,7 +145,6 @@ namespace dz11
             building[1].Print();
             building[2].Print();
 
-            // Несуществующий номер
             if (building[11] == null)
             {
                 Console.WriteLine("Здания с номером 11 нет");
